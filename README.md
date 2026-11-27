@@ -3,7 +3,7 @@
 Solución al **Reto 19 de EstudIA**: Conaltura necesita controlar el inventario de sus salas de ventas, apartamentos modelo y bodegas (mobiliario, decoración, electrodomésticos, tecnología y material publicitario).
 
 ## Ver la página publicada
-👉 **https://USUARIO.github.io/sgimi-conaltura/** (GitHub Pages)
+👉 **https://vlabecor.github.io/sgimi-conaltura/** (GitHub Pages)
 
 ## ¿Cómo se abre en el computador?
 La página usa **Firebase** (base de datos en la nube de Google), así que **no abre con doble clic**. Hay dos formas:
