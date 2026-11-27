@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  SGIMI - Sistema de Gestión Integral de Mobiliario e Inventario
+  Reto Conaltura (EstudIA)
+
+  Este archivo es el "esqueleto" de la página: aquí solo va la ESTRUCTURA.
+  - Los colores y el diseño están en css/estilos.css
+  - La lógica (lo que pasa al hacer clic) está en js/app.js
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGIMI | Conaltura</title>
+  <!-- Letras redondeadas parecidas a las de la marca Conaltura (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO: siempre visible ===== -->
+  <header class="encabezado">
+    <div>
+      <h1>SGIMI</h1>
+      <p>Sistema de Gestión Integral de Mobiliario e Inventario · Conaltura</p>
+    </div>
+    <!-- Aquí aparece quién está conectado (lo llena app.js) -->
+    <div id="usuarioActual" class="usuario-actual oculto"></div>
+  </header>
+
+  <main>
+
+    <!-- ===== PANTALLA 0: CARGANDO (mientras Firebase revisa si hay sesión) ===== -->
+    <section id="pantallaCargando" class="tarjeta ingreso">
+      <p class="vacio">⏳ Conectando con el SGIMI...</p>
+    </section>
+
+    <!-- ===== PÁGINA PRINCIPAL PÚBLICA: información de solo lectura ===== -->
+    <section id="pantallaInicioPublico" class="inicio-publico oculto">
+      <section class="tarjeta portada">
+        <p class="sobretitulo">Conaltura · Gestión de inventario</p>
+        <h2>Todo el inventario, organizado en un solo lugar</h2>
+        <p>
+          SGIMI ayuda a controlar los elementos de las salas de ventas,
+          apartamentos modelo y bodegas: dónde están, en qué estado se encuentran
+          y quién responde por ellos.
+        </p>
+        <button id="botonCargarInicio" class="boton">⬆ Cargar inventario</button>
+        <p class="nota-portada">Para cargar información es necesario iniciar sesión con un perfil autorizado.</p>
+      </section>
+
+      <section class="tarjeta demo-publica">
+        <div>
+          <p class="sobretitulo">Recorrido sin contraseña</p>
+          <h2>Explora los perfiles de SGIMI</h2>
+          <p>Abre una demostración con datos ficticios y cambia de perfil desde el panel. La información de cada visitante queda aislada.</p>
+        </div>
+        <button id="botonAbrirDemo" type="button" class="boton">Abrir demostración</button>
+      </section>
+
+      <section class="tarjeta informacion-empresa">
+        <h2>Acerca del proyecto</h2>
+        <p>
+          SGIMI es la herramienta del Reto EstudIA para que Conaltura registre,
+          consulte y dé seguimiento al mobiliario, la decoración, los
+          electrodomésticos, la tecnología y otros elementos de sus espacios.
+        </p>
+        <div class="pilares">
+          <article><h3>Inventario</h3><p>Consulta ubicación, estado físico, responsable y cantidad registrada.</p></article>
+          <article><h3>Seguimiento</h3><p>Documenta aprobaciones, novedades, compras y traslados.</p></article>
+          <article><h3>Control</h3><p>El acceso a las acciones depende del perfil y se valida con Firebase.</p></article>
+        </div>
+        <p class="aviso">
+          Esta página es informativa. Los datos operativos y las acciones del sistema
+          solo aparecen después de autenticarte. Las contraseñas no se muestran ni se guardan en esta página.
+        </p>
+      </section>
+
+      <section class="tarjeta seccion-perfiles">
+        <h2>Perfiles de acceso</h2>
+        <p class="subtitulo">Elige tu perfil para abrir el ingreso. Firebase validará tu usuario y contraseña.</p>
+        <div id="perfilesPublicos" class="perfiles-publicos"></div>
+      </section>
+    </section>
+
+    <!-- ===== PANTALLA 1: INGRESO ===== -->
+    <section id="pantallaIngreso" class="tarjeta ingreso oculto">
+      <h2 id="tituloIngreso">Bienvenido</h2>
+      <p id="descripcionIngreso" class="subtitulo">
+        Organiza, prioriza y gestiona el inventario de las salas de ventas,
+        apartamentos modelo y bodegas.
+      </p>
+
+      <!-- Usamos un formulario para que también se pueda ingresar con Enter -->
+      <form id="formIngreso" class="formulario">
+        <label for="campoUsuario">Usuario</label>
+        <input type="text" id="campoUsuario" placeholder="Ej: vendedor" autocomplete="username" required>
+
+        <label for="campoContrasena">Contraseña</label>
+        <input type="password" id="campoContrasena" placeholder="Tu contraseña" autocomplete="current-password" required>
+
+        <!-- Aquí sale el mensaje si el usuario o la contraseña están mal -->
+        <p id="mensajeError" class="error oculto">Usuario o contraseña incorrectos.</p>
+
+        <button type="submit" id="botonIngresar" class="boton">Ingresar</button>
+        <button type="button" id="botonVolverInicio" class="boton boton-secundario">Volver a la página principal</button>
+      </form>
+    </section>
+
+    <!-- ===== PANTALLA 2: PANEL PRINCIPAL (oculto hasta ingresar) ===== -->
+    <section id="pantallaPanel" class="oculto">
+
+      <!-- Menú con las opciones del rol (lo arma app.js) -->
+      <nav id="menu" class="menu"></nav>
+
+      <!-- Aquí se muestra el contenido de la opción elegida -->
+      <div id="contenido" class="tarjeta"></div>
+
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    Prototipo académico · Reto EstudIA para Conaltura · Hecho con HTML, CSS, JavaScript y Firebase
+  </footer>
+
+  <!-- JavaScript:
+       1) La librería para leer y crear archivos de Excel (SheetJS).
+       2) app.js, que arranca todo. Es type="module" porque usa "import"
+          para traer los otros archivos:
+            app.js -> inventario.js -> datos.js -> firebase-config.js
+          OJO: por ser módulo, la página NO abre con doble clic.
+          Hay que abrirla con Live Server (VS Code) o desde GitHub Pages. -->
+  <script src="js/lib/xlsx.full.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
